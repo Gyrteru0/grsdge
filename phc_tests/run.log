@@ -1,0 +1,201 @@
+/home/user/phc_tests/phc_verify.py:88: RuntimeWarning: overflow encountered in cast
+  K = 0.5 * m * (np.log(np.where(m > 0, m, 1.0)) - 2.0 * b) + c
+/home/user/phc_tests/phc_verify.py:91: RuntimeWarning: overflow encountered in cast
+  K[idx] = c
+/home/user/phc_tests/phc_verify.py:184: RuntimeWarning: invalid value encountered in matmul
+  proj_posthoc = (Qf.T.astype(np.float64)
+==============================================================================
+PHC verification suite: Tests A/G, B, E
+==============================================================================
+
+[Test A/G]  Gauge cancellation, three-branch precision study
+------------------------------------------------------------------------------
+  n       b          c  dtype                 branch     err_relF      kappa
+----------------------------------------------------------------------------
+  2       0          0   fp64 posthoc_identity_check    0.000e+00       1.67
+  2       0          0   fp32                posthoc    8.307e-08       1.67
+  2       0          0   fp32                 native    8.307e-08       1.67
+  2       0          0   fp32  legacy_solve_residual          inf       1.67
+  2       0          0   fp16                posthoc    5.073e-04       1.67
+  2       0          0   fp16                 native    5.073e-04       1.67
+  2       0          0   fp16  legacy_solve_residual          inf       1.67
+  2       5        400   fp64 posthoc_identity_check    4.796e-15       1.67
+  2       5        400   fp32                posthoc    2.034e-06       1.67
+  2       5        400   fp32                 native    8.307e-08       1.67
+  2       5        400   fp32  legacy_solve_residual    1.380e-14       1.67
+  2       5        400   fp16                posthoc    8.475e-02       1.67
+  2       5        400   fp16                 native    5.073e-04       1.67
+  2       5        400   fp16  legacy_solve_residual    1.179e-14       1.67
+  2    7.33      1e+06   fp64 posthoc_identity_check    3.885e-11       1.67
+  2    7.33      1e+06   fp32                posthoc    4.718e-02       1.67
+  2    7.33      1e+06   fp32                 native    8.307e-08       1.67
+  2    7.33      1e+06   fp32  legacy_solve_residual    3.169e-11       1.67
+  2    7.33      1e+06   fp16                posthoc          nan       1.67
+  2    7.33      1e+06   fp16                 native    5.073e-04       1.67
+  2    7.33      1e+06   fp16  legacy_solve_residual          nan       1.67
+  2      10      1e+03   fp64 posthoc_identity_check    7.429e-14       1.67
+  2      10      1e+03   fp32                posthoc    4.018e-05       1.67
+  2      10      1e+03   fp32                 native    8.307e-08       1.67
+  2      10      1e+03   fp32  legacy_solve_residual    2.945e-14       1.67
+  2      10      1e+03   fp16                posthoc    3.805e-01       1.67
+  2      10      1e+03   fp16                 native    5.073e-04       1.67
+  2      10      1e+03   fp16  legacy_solve_residual    3.860e-14       1.67
+  2     100      1e+06   fp64 posthoc_identity_check    3.977e-11       1.67
+  2     100      1e+06   fp32                posthoc    8.145e-03       1.67
+  2     100      1e+06   fp32                 native    8.307e-08       1.67
+  2     100      1e+06   fp32  legacy_solve_residual    5.373e-11       1.67
+  2     100      1e+06   fp16                posthoc          nan       1.67
+  2     100      1e+06   fp16                 native    5.073e-04       1.67
+  2     100      1e+06   fp16  legacy_solve_residual          nan       1.67
+  5       0          0   fp64 posthoc_identity_check    0.000e+00       1.83
+  5       0          0   fp32                posthoc    9.859e-08       1.83
+  5       0          0   fp32                 native    9.859e-08       1.83
+  5       0          0   fp32  legacy_solve_residual          inf       1.83
+  5       0          0   fp16                posthoc    6.705e-04       1.83
+  5       0          0   fp16                 native    6.705e-04       1.83
+  5       0          0   fp16  legacy_solve_residual          inf       1.83
+  5       5        400   fp64 posthoc_identity_check    3.217e-14       1.83
+  5       5        400   fp32                posthoc    2.069e-06       1.83
+  5       5        400   fp32                 native    9.859e-08       1.83
+  5       5        400   fp32  legacy_solve_residual    8.070e-14       1.83
+  5       5        400   fp16                posthoc    9.554e-02       1.83
+  5       5        400   fp16                 native    6.705e-04       1.83
+  5       5        400   fp16  legacy_solve_residual    7.367e-14       1.83
+  5    7.33      1e+06   fp64 posthoc_identity_check    1.255e-10       1.83
+  5    7.33      1e+06   fp32                posthoc    5.152e-02       1.83
+  5    7.33      1e+06   fp32                 native    9.859e-08       1.83
+  5    7.33      1e+06   fp32  legacy_solve_residual    2.134e-10       1.83
+  5    7.33      1e+06   fp16                posthoc          nan       1.83
+  5    7.33      1e+06   fp16                 native    6.705e-04       1.83
+  5    7.33      1e+06   fp16  legacy_solve_residual          nan       1.83
+  5      10      1e+03   fp64 posthoc_identity_check    1.435e-13       1.83
+  5      10      1e+03   fp32                posthoc    4.525e-05       1.83
+  5      10      1e+03   fp32                 native    9.859e-08       1.83
+  5      10      1e+03   fp32  legacy_solve_residual    1.614e-13       1.83
+  5      10      1e+03   fp16                posthoc    4.296e-01       1.83
+  5      10      1e+03   fp16                 native    6.705e-04       1.83
+  5      10      1e+03   fp16  legacy_solve_residual    1.233e-13       1.83
+  5     100      1e+06   fp64 posthoc_identity_check    1.175e-10       1.83
+  5     100      1e+06   fp32                posthoc    8.145e-03       1.83
+  5     100      1e+06   fp32                 native    9.859e-08       1.83
+  5     100      1e+06   fp32  legacy_solve_residual    2.024e-10       1.83
+  5     100      1e+06   fp16                posthoc          nan       1.83
+  5     100      1e+06   fp16                 native    6.705e-04       1.83
+  5     100      1e+06   fp16  legacy_solve_residual          nan       1.83
+ 10       0          0   fp64 posthoc_identity_check    0.000e+00       1.91
+ 10       0          0   fp32                posthoc    1.929e-08       1.91
+ 10       0          0   fp32                 native    1.929e-08       1.91
+ 10       0          0   fp32  legacy_solve_residual          inf       1.91
+ 10       0          0   fp16                posthoc    5.131e-04       1.91
+ 10       0          0   fp16                 native    5.131e-04       1.91
+ 10       0          0   fp16  legacy_solve_residual          inf       1.91
+ 10       5        400   fp64 posthoc_identity_check    6.898e-14       1.91
+ 10       5        400   fp32                posthoc    2.051e-06       1.91
+ 10       5        400   fp32                 native    1.929e-08       1.91
+ 10       5        400   fp32  legacy_solve_residual    5.120e-14       1.91
+ 10       5        400   fp16                posthoc    9.727e-02       1.91
+ 10       5        400   fp16                 native    5.131e-04       1.91
+ 10       5        400   fp16  legacy_solve_residual    8.085e-14       1.91
+ 10    7.33      1e+06   fp64 posthoc_identity_check    1.290e-10       1.91
+ 10    7.33      1e+06   fp32                posthoc    5.248e-02       1.91
+ 10    7.33      1e+06   fp32                 native    1.929e-08       1.91
+ 10    7.33      1e+06   fp32  legacy_solve_residual    1.212e-10       1.91
+ 10    7.33      1e+06   fp16                posthoc          nan       1.91
+ 10    7.33      1e+06   fp16                 native    5.131e-04       1.91
+ 10    7.33      1e+06   fp16  legacy_solve_residual          nan       1.91
+ 10      10      1e+03   fp64 posthoc_identity_check    2.273e-13       1.91
+ 10      10      1e+03   fp32                posthoc    4.577e-05       1.91
+ 10      10      1e+03   fp32                 native    1.929e-08       1.91
+ 10      10      1e+03   fp32  legacy_solve_residual    1.334e-13       1.91
+ 10      10      1e+03   fp16                posthoc    4.381e-01       1.91
+ 10      10      1e+03   fp16                 native    5.131e-04       1.91
+ 10      10      1e+03   fp16  legacy_solve_residual    9.331e-14       1.91
+ 10     100      1e+06   fp64 posthoc_identity_check    1.792e-10       1.91
+ 10     100      1e+06   fp32                posthoc    8.147e-03       1.91
+ 10     100      1e+06   fp32                 native    1.929e-08       1.91
+ 10     100      1e+06   fp32  legacy_solve_residual    1.463e-10       1.91
+ 10     100      1e+06   fp16                posthoc          nan       1.91
+ 10     100      1e+06   fp16                 native    5.131e-04       1.91
+ 10     100      1e+06   fp16  legacy_solve_residual          nan       1.91
+ 50       0          0   fp64 posthoc_identity_check    0.000e+00       1.98
+ 50       0          0   fp32                posthoc    6.017e-08       1.98
+ 50       0          0   fp32                 native    6.017e-08       1.98
+ 50       0          0   fp32  legacy_solve_residual          inf       1.98
+ 50       0          0   fp16                posthoc    2.222e-04       1.98
+ 50       0          0   fp16                 native    2.222e-04       1.98
+ 50       0          0   fp16  legacy_solve_residual          inf       1.98
+ 50       5        400   fp64 posthoc_identity_check    4.558e-13       1.98
+ 50       5        400   fp32                posthoc    2.118e-06       1.98
+ 50       5        400   fp32                 native    6.017e-08       1.98
+ 50       5        400   fp32  legacy_solve_residual    3.492e-13       1.98
+ 50       5        400   fp16                posthoc    9.830e-02       1.98
+ 50       5        400   fp16                 native    2.222e-04       1.98
+ 50       5        400   fp16  legacy_solve_residual    3.534e-13       1.98
+ 50    7.33      1e+06   fp64 posthoc_identity_check    1.826e-10       1.98
+ 50    7.33      1e+06   fp32                posthoc    5.310e-02       1.98
+ 50    7.33      1e+06   fp32                 native    6.017e-08       1.98
+ 50    7.33      1e+06   fp32  legacy_solve_residual    1.609e-09       1.98
+ 50    7.33      1e+06   fp16                posthoc          nan       1.98
+ 50    7.33      1e+06   fp16                 native    2.222e-04       1.98
+ 50    7.33      1e+06   fp16  legacy_solve_residual          nan       1.98
+ 50      10      1e+03   fp64 posthoc_identity_check    5.469e-13       1.98
+ 50      10      1e+03   fp32                posthoc    4.613e-05       1.98
+ 50      10      1e+03   fp32                 native    6.017e-08       1.98
+ 50      10      1e+03   fp32  legacy_solve_residual    7.677e-13       1.98
+ 50      10      1e+03   fp16                posthoc    4.418e-01       1.98
+ 50      10      1e+03   fp16                 native    2.222e-04       1.98
+ 50      10      1e+03   fp16  legacy_solve_residual    8.634e-13       1.98
+ 50     100      1e+06   fp64 posthoc_identity_check    1.259e-09       1.98
+ 50     100      1e+06   fp32                posthoc    8.147e-03       1.98
+ 50     100      1e+06   fp32                 native    6.017e-08       1.98
+ 50     100      1e+06   fp32  legacy_solve_residual    5.867e-10       1.98
+ 50     100      1e+06   fp16                posthoc          nan       1.98
+ 50     100      1e+06   fp16                 native    2.222e-04       1.98
+ 50     100      1e+06   fp16  legacy_solve_residual          nan       1.98/home/user/phc_tests/phc_verify.py:263: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  val, _ = integrate.quad(
+/home/user/phc_tests/phc_verify.py:263: IntegrationWarning: The maximum number of subdivisions (200) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  val, _ = integrate.quad(
+
+
+[Test B]  b(omega_0) asymptotic vs numerical quadrature
+------------------------------------------------------------------------------
+   omega_0       r        w*r      b_asy      b_num      rel_err
+----------------------------------------------------------------
+    0.0001     0.1      1e-05     9.6331     9.7400    1.110e-02
+    0.0001       1     0.0001     9.6331     9.8469    2.219e-02
+    0.0001       3     0.0003     9.6331     9.8979    2.749e-02
+     0.001     0.1     0.0001     7.3305     7.4569    1.724e-02
+     0.001       1      0.001     7.3305     7.5833    3.448e-02
+     0.001       3      0.003     7.3305     7.6436    4.271e-02
+      0.01     0.1      0.001     5.0280     5.1825    3.074e-02
+      0.01       1       0.01     5.0280     5.3371    6.148e-02
+      0.01       3       0.03     5.0280     5.4108    7.615e-02
+       0.1     0.1       0.01     2.7254     2.9243    7.299e-02
+       0.1       1        0.1     2.7254     3.1235    1.461e-01
+       0.1       3        0.3     2.7254     3.2207    1.817e-01
+       0.3     0.1       0.03     1.6268     1.8573    1.417e-01
+       0.3       1        0.3     1.6268     2.0902    2.849e-01
+       0.3       3        0.9     1.6268     2.2202    3.648e-01
+         1     0.1        0.1     0.4228     0.7020    6.605e-01
+         1       1          1     0.4228     1.0078    1.384e+00
+         1       3          3     0.4228     1.3328    2.152e+00
+
+[Test E]  Identity initialisation: alignment, commutator, W spectrum
+------------------------------------------------------------------------------
+   q  min_align  mean_align     commut    eig_W_top    eig_W_bot  eig_int_top    eig_L_top
+------------------------------------------------------------------------------------------
+   2        nan         nan  3.192e-01    1.111e+05    2.527e-13    9.368e+04    6.917e+04
+   5     1.0000      1.0000  2.700e-01    1.313e+06    4.305e-07    3.177e+05    3.009e+05
+  10     0.9999      1.0000  2.099e-01    6.025e+06    1.792e-05    6.526e+05    8.318e+05
+  50     0.9999      1.0000  7.981e-02    1.225e+08    2.887e-02    2.452e+06    8.020e+06
+ 100     0.9999      1.0000  4.862e-02    3.806e+08    1.144e+00    3.840e+06    1.351e+07
+ 500     0.9999      1.0000  7.821e-02    2.839e+09    4.093e+00    5.700e+06    1.858e+07
+
+Wrote /home/user/phc_tests/results.json

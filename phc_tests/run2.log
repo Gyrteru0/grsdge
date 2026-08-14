@@ -1,0 +1,80 @@
+/home/user/phc_tests/phc_verify2.py:139: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  p0 = float(phi(np.array([0.0])))
+/home/user/phc_tests/phc_verify2.py:140: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  p1 = float(phi(np.array([1.0])))
+/home/user/phc_tests/phc_verify2.py:141: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  ps = float(phi(np.array([math.sqrt(2)])))
+/home/user/phc_tests/phc_verify2.py:142: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  p2 = float(phi(np.array([2.0])))
+==============================================================================
+PHC verification round 2
+==============================================================================
+
+[Claim 1]  Identity error in the finite (b=5, c=400) forward
+           (no polynomial block, exactly what collective.py does)
+------------------------------------------------------------------------------
+   n  x_scale    rel_med   rel_mean    rel_min    rel_max      cond(K)
+   5     0.50      0.030      0.041      0.003      0.140    6.030e+03
+   5     1.00      0.138      0.142      0.006      0.291    6.030e+03
+   5     2.00      0.285      0.284      0.063      0.450    6.030e+03
+  10     0.50      0.090      0.088      0.004      0.189    1.205e+04
+  10     1.00      0.224      0.219      0.072      0.341    1.205e+04
+  10     2.00      0.377      0.371      0.199      0.499    1.205e+04
+  20     0.50      0.159      0.158      0.080      0.224    2.413e+04
+  20     1.00      0.305      0.303      0.209      0.377    2.413e+04
+  20     2.00      0.462      0.460      0.361      0.536    2.413e+04
+  30     0.50      0.200      0.199      0.116      0.259    3.623e+04
+  30     1.00      0.351      0.349      0.254      0.414    3.623e+04
+  30     2.00      0.509      0.507      0.408      0.573    3.623e+04
+  60     0.50      0.277      0.275      0.214      0.312    7.253e+04
+  60     1.00      0.433      0.431      0.366      0.469    7.253e+04
+  60     2.00      0.592      0.590      0.524      0.629    7.253e+04
+ 100     0.50      0.332      0.331      0.264      0.365    1.209e+05
+ 100     1.00      0.490      0.489      0.418      0.523    1.209e+05
+ 100     2.00      0.650      0.649      0.578      0.683    1.209e+05
+
+[Claim 1b] Same measurement in the AUGMENTED QUOTIENT forward
+           (correct polynomial block; identity should be exact)
+------------------------------------------------------------------------------
+   n  x_scale    rel_med   rel_mean    rel_max
+   5     0.50  0.000e+00  2.843e-19  1.021e-17
+   5     1.00  0.000e+00  5.331e-19  1.021e-17
+   5     2.00  0.000e+00  1.027e-18  1.927e-17
+  10     0.50  0.000e+00  8.912e-18  1.073e-16
+  10     1.00  4.935e-17  5.643e-17  1.901e-16
+  10     2.00  9.505e-17  1.007e-16  2.917e-16
+  20     0.50  2.292e-17  2.779e-17  1.060e-16
+  20     1.00  4.767e-17  5.278e-17  1.565e-16
+  20     2.00  6.888e-17  8.423e-17  2.372e-16
+  60     0.50  2.102e-16  2.116e-16  2.896e-16
+  60     1.00  3.387e-16  3.376e-16  4.751e-16
+  60     2.00  4.608e-16  4.604e-16  6.098e-16
+
+[Claim 2]  Two-eigenvalue quotient spectrum, kernel-agnostic
+------------------------------------------------------------------------------
+        kernel    n  #distinct   |meas-pred|_c   |meas-pred|_r  mult_c  mult_r   exp c   exp r
+----------------------------------------------------------------------------------------------
+      r^2 ln r    2          2       0.000e+00       3.331e-16       1       1       1       1
+      r^2 ln r    5          2       2.220e-16       2.220e-16       4       1       4       1
+      r^2 ln r   10          2       0.000e+00       2.220e-15       9       1       9       1
+      r^2 ln r   30          2       0.000e+00       1.221e-15      29       1      29       1
+           r^3    2          2       0.000e+00       1.554e-15       1       1       1       1
+           r^3    5          2       4.441e-16       2.220e-16       4       1       4       1
+           r^3   10          2       1.776e-15       4.996e-15       9       1       9       1
+           r^3   30          2       1.776e-15       2.331e-15      29       1      29       1
+     exp(-r^2)    2          2       0.000e+00       1.665e-16       1       1       1       1
+     exp(-r^2)    5          2       0.000e+00       0.000e+00       4       1       4       1
+     exp(-r^2)   10          2       1.110e-16       1.443e-15       9       1       9       1
+     exp(-r^2)   30          2       0.000e+00       2.220e-16      29       1      29       1
+    Matern-3/2    2          2       0.000e+00       1.110e-16       1       1       1       1
+    Matern-3/2    5          2       0.000e+00       0.000e+00       4       1       4       1
+    Matern-3/2   10          2       1.110e-16       9.992e-16       9       1       9       1
+    Matern-3/2   30          2       1.110e-16       1.776e-15      29       1      29       1
+ inv-multiquad    2          2       5.551e-17       1.110e-16       1       1       1       1
+ inv-multiquad    5          2       1.110e-16       2.776e-17       4       1       4       1
+ inv-multiquad   10          2       0.000e+00       8.327e-17       9       1       9       1
+ inv-multiquad   30          2       0.000e+00       3.247e-15      29       1      29       1
+      r^4 ln r    2          2       0.000e+00       2.220e-15       1       1       1       1
+      r^4 ln r    5          2       1.776e-15       2.665e-15       4       1       4       1
+      r^4 ln r   10          2       0.000e+00       2.665e-15       9       1       9       1
+      r^4 ln r   30          2       1.776e-15       4.663e-15      29       1      29       1
